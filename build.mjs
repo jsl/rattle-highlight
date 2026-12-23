@@ -21,6 +21,19 @@ console.log({name,raw:blob.length,br:br.length,gzip:gz.length})
 cp(base,out,{recursive:true})
 mkdirSync(site,{recursive:true})
 execFileSync(process.execPath,["highlight/bundle.mjs",site],{stdio:"inherit"})
+// Also provide the reusable highlighter without the checker or the rest of Shed.
+const bundle="build/highlight-package"
+mkdirSync(bundle,{recursive:true})
+for(const ext of ["js","mjs","css"])cp(site+"/rattle-highlight."+ext,bundle+"/rattle-highlight."+ext)
+cp("LICENSE",bundle+"/LICENSE")
+cp("highlight/README.md",bundle+"/README.md")
+const notice=text("NOTICE")
+const start=notice.indexOf("Rattle Highlight uses adapted vocabulary")
+if(start<0) throw Error("Missing highlighter notice")
+write(bundle+"/NOTICE",notice.slice(start))
+const files=["rattle-highlight.css","rattle-highlight.js","rattle-highlight.mjs","LICENSE","NOTICE","README.md"]
+write(bundle+"/SHA256SUMS",files.map(f=>createHash("sha256").update(read(bundle+"/"+f)).digest("hex")+"  "+f+"\n").join(""))
+execFileSync("python3",["-m","zipfile","-c","../../"+site+"/rattle-highlight.zip",...files,"SHA256SUMS"],{cwd:bundle})
 const home=text(base+"/index.html")
 const header=home.match(/<header>.*?<\/header>/s)[0].replace('aria-current="page"','')
 const footer=home.match(/<footer>.*?<\/footer>/s)[0]
@@ -77,3 +90,4 @@ for(const file of readdirSync(out,{recursive:true}).filter(f=>f.endsWith(".html"
   }
 }
 write(out+"/llms.txt",text(out+"/llms.txt")+'\n- [Learn Rattle](/learn/)\n- [Proofs All the Way Down]('+book+'/)\n')
+write(out+"/llms.txt",text(out+"/llms.txt")+'- [Rattle Highlight](/learn/#rattle-highlight) AnTT and Rattle syntax highlighting. [Browser bundle](/playground/rattle-highlight.zip) · [Source](https://github.com/jsl/rattle-highlight)\n')
