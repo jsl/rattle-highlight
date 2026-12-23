@@ -448,6 +448,104 @@
     ]
   ],
   [
+    "f = let   instance x = y in let   instance = y in instance",
+    [
+      [
+        "sign",
+        "="
+      ],
+      [
+        "keyword",
+        "let"
+      ],
+      [
+        "keyword",
+        "instance"
+      ],
+      [
+        "sign",
+        "="
+      ],
+      [
+        "keyword",
+        "in"
+      ],
+      [
+        "keyword",
+        "let"
+      ],
+      [
+        "sign",
+        "="
+      ],
+      [
+        "keyword",
+        "in"
+      ]
+    ]
+  ],
+  [
+    "f = violet instance x (M.let instance y)",
+    [
+      [
+        "sign",
+        "="
+      ]
+    ]
+  ],
+  [
+    "pub instances S = (a, b)",
+    [
+      [
+        "keyword",
+        "pub"
+      ],
+      [
+        "keyword",
+        "instances"
+      ],
+      [
+        "sign",
+        "="
+      ]
+    ]
+  ],
+  [
+    "pub   instances S = (a, b)",
+    [
+      [
+        "keyword",
+        "pub"
+      ],
+      [
+        "keyword",
+        "instances"
+      ],
+      [
+        "sign",
+        "="
+      ]
+    ]
+  ],
+  [
+    "xpub instances S = a",
+    [
+      [
+        "sign",
+        "="
+      ]
+    ]
+  ],
+  [
+    "M.pub instances S = a",
+    [
+      [
+        "sign",
+        "="
+      ]
+    ]
+  ],
+  [
     "pub from M {x = from} use from, a",
     [
       [
