@@ -1,0 +1,8 @@
+:root{--ink:#132f26;--green:#175740;--line:#d9ddd1;--bg:#fcfbf5;--soft:#eef2e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:4px}
+button,summary{cursor:pointer}
+.wrap{width:min(1170px,94%);margin:auto}
+header .wrap,footer .wrap{display:flex;justify-content:space-between;padding:1rem 0}
+h1,h2,h3,p{margin:0}

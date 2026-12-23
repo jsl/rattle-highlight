@@ -1,0 +1,12 @@
+{
+  "type": "function",
+  "name": "check_antt",
+  "description": "Check a standalone AnTT file with the experimental WebAssembly checker. Built-in prelude only. Submit the full source, at most 65536 UTF-8 bytes. Read status, errors and goals from the JSON result. Open goals include the expected type, local context and half-open UTF-8 byte offsets. A failed check has no verdict. Use the native CLI for final acceptance.",
+  "strict": true,
+  "parameters": {
+    "type": "object",
+    "properties": { "source": { "type": "string" } },
+    "required": ["source"],
+    "additionalProperties": false
+  }
+}

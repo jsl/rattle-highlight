@@ -1,0 +1,41 @@
+<main class="wrap">
+<div class="intro">
+ <div><h1>Proof playground</h1>
+ <p>Write a proof in AnTT and check it in your browser.</p></div>
+ <svg class="diagram" viewBox="0 0 304 108" fill="none" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#d5dfd3"/></pattern>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10" fill="#16543f"/></marker>
+  </defs>
+  <rect width="304" height="108" fill="url(#dots)"/>
+  <g stroke="#16543f" stroke-width="1.8" marker-end="url(#tip)">
+    <path d="M62 37H125"/><path d="M179 37H242"/><path d="M43 63 C80 108 223 108 260 63"/>
+  </g>
+  <g stroke="#16543f" stroke-width="1.7"><circle cx="36" cy="37" r="21" fill="#e3efd8"/><circle cx="152" cy="37" r="21" fill="#f8e7ba"/><circle cx="268" cy="37" r="21" fill="#16543f"/></g>
+  <g text-anchor="middle" font-family="News,serif" fill="#154835" font-size="24"><text x="36" y="45">A</text><text x="152" y="45">B</text><text x="268" y="45" fill="white">C</text>
+  <g font-size="19" font-style="italic"><text x="93" y="26">f</text><text x="210" y="26">g</text><text x="152" y="82">g ∘ f</text></g></g>
+ </svg>
+</div>
+<div class="board">
+ <aside><h2>Examples</h2><div id="gallery"></div><select id="mobile" aria-label="Example"></select></aside>
+ <section class="desk">
+  <div class="row"><h2 id="title"></h2><button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Copy link</button></div>
+  <p id="guide"></p>
+  <div class="editor">
+    <div class="tools"><label for="source">Lib.antt</label><button id="arrow" title="Insert an arrow">→</button><button id="restore">↺ Reset</button></div>
+    <div class="code"><pre id="lines" aria-hidden="true"></pre><pre id="paint" class="rh-code rh-dark" aria-hidden="true"></pre><textarea aria-label="Proof source" id="source" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div>
+  </div>
+  <div class="actions"><button id="run"><span aria-hidden="true">▶</span> Check proof</button><span id="cost">First check downloads AnTT</span><button id="solution">Show solution</button></div>
+  <div id="reply" aria-live="polite"><strong id="status"></strong><div id="detail"></div></div>
+  <div id="notice" role="status"></div>
+ </section>
+</div>
+<div class="info"><span>Powered by <a href="https://github.com/rattle-foundation/rattle/tree/369fe0d6fa0ca1d858adbf821e4839b42611d758/antt">Rattle’s AnTT</a> · WebAssembly</span>
+ <a href="https://github.com/jsl/rattle-highlight">Highlighter &amp; playground source ↗</a>
+ <a href="./api.json">Agent API ↗</a><a href="./agents.zip" download>Local CLI &amp; MCP ↓</a></div>
+<details><summary>What does the checker verify?</summary>
+<p>It checks a single file with the built-in prelude and AnTT’s main kernel. It cannot load project imports, native extensions or the separate proved kernel. Recheck important results in their project with <code>antt check --no-cache</code>. Changing a statement can make a different theorem pass.</p>
+<p>Checks run locally in a worker with a 30-second timeout and a 64 KiB source limit. Copy link puts the current source in a URL fragment visible to anyone with the link. Keep private work out of shared URLs. <a href="./NOTICE">Notices</a> · <a href="./LICENSE">License</a></p></details>
+<noscript>Enable JavaScript to edit and check a proof.</noscript>
+</main>
+<script type="module" src="./page.mjs"></script>

@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+.rh-code {
+  --rh-key:#7134a0; --rh-type:#065c91; --rh-sign:#9c3d16; --rh-comment:#526760;
+  --rh-literal:#14683d; --rh-hole:#881849; --rh-mark:#ffe1a8; --rh-proof:#9b2a56;
+}
+:is(.navy,.ayu,.coal,.dark) .rh-code, .rh-code.rh-dark {
+  --rh-key:#dcb2ff; --rh-type:#8addff; --rh-sign:#ffca82; --rh-comment:#a0bbae;
+  --rh-literal:#a8ebac; --rh-hole:#38162a; --rh-mark:#ffd37b; --rh-proof:#ffaecf;
+}
+.rh-code .rh-keyword{color:var(--rh-key)}
+.rh-code :is(.rh-type,.rh-sort,.rh-function){color:var(--rh-type)}
+.rh-code :is(.rh-sign,.rh-operator){color:var(--rh-sign)}
+.rh-code .rh-comment{color:var(--rh-comment)}
+.rh-code :is(.rh-text,.rh-numeral){color:var(--rh-literal)}
+.rh-code .rh-clause{color:var(--rh-proof)}
+.rh-code .rh-hole{color:var(--rh-hole);background:var(--rh-mark);border-radius:3px;text-decoration:underline}

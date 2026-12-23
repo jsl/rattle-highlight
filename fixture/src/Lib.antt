@@ -1,0 +1,2 @@
+choose : (A B : Type 0) → A → B → A
+choose A B first second = first

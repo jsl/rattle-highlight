@@ -1,0 +1,23 @@
+.learning{margin:54px auto}
+.learning h1{font-size:clamp(44px,6vw,68px)}
+.learning .lead{font-size:19px;margin:6px 0 32px}
+.shelf,.paths{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.shelf section{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.3vw,34px);background:#fffefa}
+.learning .eyebrow{margin:0 0 16px}
+.learning p{margin:12px 0 18px}
+.learning a{font-weight:600}
+.lab pre{background:#102e27;color:#fffcef;padding:20px;border-radius:10px;line-height:1.7;font-size:clamp(13px,1.3vw,16px);overflow:auto;margin:23px 0}
+.lab pre span{color:#a2c9b3}
+.lab pre b{color:#ffc16a}
+.lab .go{display:inline-block;padding:11px 18px;background:var(--green);border-radius:8px;text-decoration:none;color:white;margin-right:14px}
+.lab small{display:inline-block;margin-top:8px}
+.shelf .volume{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:26px;background:var(--soft)}
+.volume .cover{background:linear-gradient(90deg,#103d32 3%,#29604d 4%,#103d32 6%,#194e3e 9%);color:#ffdf9b;box-shadow:2px 3px #f9f1db,3px 5px #143f32,6px 12px 18px #17352530;border-radius:2px 6px 6px 2px;aspect-ratio:.69;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:17% 6% 12% 10%;font:550 clamp(21px,2.4vw,32px)/1.02 News,serif;text-align:center;letter-spacing:-.04em;text-decoration:none;transform:rotate(-4deg)}
+.cover svg{max-width:82%;height:auto}
+.reading a{display:block;margin-top:12px;font-size:15px}
+.reading a:first-of-type{font-size:17px}
+.paths{margin-top:34px;border-top:1px solid var(--line);padding-top:30px;gap:54px}
+.paths h2{font-size:30px}
+@media(max-width:1000px){.shelf{grid-template-columns:1fr}.shelf .volume{grid-template-columns:min(32%,190px) 1fr}.volume .cover{font-size:clamp(23px,4vw,31px)}}
+@media(max-width:620px){.learning{margin-top:30px}.learning .lead{font-size:16px;margin-bottom:20px}.paths{grid-template-columns:1fr;gap:30px}.shelf{gap:16px}.shelf .volume{display:block}.volume .cover{float:right;width:30%;font-size:clamp(14px,4vw,21px);margin:4px 0 16px 18px}.learning h2{font-size:29px}.lab pre{padding:13px;font-size:clamp(11px,3.4vw,15px)}.reading a{clear:both}.learning .eyebrow{font-size:11px}}
+@media(max-width:620px){.volume .cover{width:34%;padding:5% 2% 4% 3%;font-size:clamp(14px,4.2vw,24px)}.cover svg{width:80%}}

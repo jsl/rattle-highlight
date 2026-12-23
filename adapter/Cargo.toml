@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "antt-wasm"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+antt-elab = { path = "../crates/antt-elab" }
+antt-terms = { path = "../crates/antt-terms" }
+serde_json.workspace = true
+
+[lints]
+workspace = true
