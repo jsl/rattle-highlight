@@ -16,7 +16,7 @@ Production uses https://rattleshed.dev/playground/ and returns to https://proofs
 
 ## Maintenance
 
-From the Shed playground repository root, run the following commands against rattle-foundation/rattle at d541d488bbc262fb8c889ad6f1bf316c173cfd70. The fixtures come from the same upstream snapshot.
+From the Shed playground repository root, run the following commands against jsl/rattle-foundation at 685e5bdad09aff3a85e7ab6df40bfff31596276f (draft). The fixtures come from the same upstream snapshot.
 
     node highlight/sync.mjs "$RATTLE/antt/tools/words/words.json" "$RATTLE/rattle/compiler/syntax/src/keyword.rt"
     node tests/highlight.mjs
