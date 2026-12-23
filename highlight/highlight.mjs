@@ -36,10 +36,11 @@ function anttKind(s,start,end,word,previous) {
   if(words.signs.includes(word)) return "sign"
   if(number.test(word)) return "numeral"
   if(word.startsWith("?")) return "hole"
-  if(word==="instance" || word==="pattern" || word==="from"){
+  if(word==="instance" || word==="instances" || word==="pattern" || word==="from"){
     const rest=s.slice(end,end+512).split("\n",1)[0]
     if(word==="pattern" && /^\s+(?:unfoldable\s+)?abbrev\s/.test(rest)) return "keyword"
     if(word==="instance" && (previous==="let" || !previous) && /^\s+[^\s:=]/.test(rest)) return "keyword"
+    if(word==="instances" && (!previous || previous==="pub") && /^\s+[^\s"(),.;@{}«»⦃⦄]+\s+=\s/.test(rest)) return "keyword"
     if(word==="from" && (!previous || previous==="pub") && /^\s+[^"]*?\suse\b/.test(rest) && !/\sopen\s/.test(rest)) return "keyword"
   }
   if(/^[A-Zℕℤℚℝ]/u.test(word)) return "type"
@@ -101,7 +102,8 @@ export function tokens(source,language="antt") {
       else if(/[=<>:+*!&|%-]/.test(c)) kind="operator"
       if(c===";") pending=false
     }
-    if(kind!=="comment" && !/^\s/.test(text)) previous=text
+    // Only a keyword can introduce a clause. The last segment of M.let is a name.
+    if(kind!=="comment" && !/^\s/.test(text)) previous=kind==="keyword" ? text : true
     i+=text.length
     result.push([kind,text])
   }

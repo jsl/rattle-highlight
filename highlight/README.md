@@ -24,3 +24,23 @@ From the Shed playground repository root, run the following commands against rat
     node highlight/bundle.mjs build/highlight
 
 The normal node build.mjs includes the bundle in build/public/playground. tests/book.cjs accepts the staged Shed origin as its first argument. Set BOOK_ORIGIN at build and test time for the optional live book round trips.
+
+## Comparing Shed and GitHub highlighting
+
+GitHub uses Linguist and TextMate grammars. The browser bundle stays independent of both.
+The optional test runs Rattle's own TextMate grammar in Oniguruma and compares the resulting
+keywords, signs, sorts, numbers, strings, holes and line comments with the lexer samples.
+It also checks that the Shed scanner preserves the source. Identifiers and user-defined
+operators have no expected color in these samples. Passing them is evidence about examples,
+not a proof of parser equivalence.
+
+Point RATTLE at a checkout with the six new instance samples. Run from the repository root.
+
+    mkdir -p build/textmate
+    npm install --prefix build/textmate --no-save --ignore-scripts vscode-textmate@9.4.1 vscode-oniguruma@2.0.1
+    NODE_PATH="$PWD/build/textmate/node_modules" node tests/textmate.mjs "$RATTLE"
+
+The [pending Rattle grammar submission](https://github.com/github-linguist/linguist/pull/8421)
+includes a grammar with scope `source.antt`. Standalone `.antt` files need a separate AnTT
+entry in Linguist. This test runs the grammar in the supplied checkout and does not change
+GitHub's language detection.
