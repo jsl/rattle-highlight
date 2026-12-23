@@ -16,6 +16,9 @@ assert b'href="/playground/"' in homepage and 'wasm-unsafe-eval' not in h['Conte
 index,h = get(page)
 assert 'wasm-unsafe-eval' in h['Content-Security-Policy'] and b'Proof playground' in index
 assert b'/playground/api.json' in get(base+'llms.txt')[0]
+assert b'property="og:image" content="https://rattleshed.dev/playground/playground-card.png"' in index
+card,headers = get(page+'playground-card.png')
+assert headers['Content-Type'].split(';')[0]=='image/png' and card.startswith(b'\x89PNG\r\n\x1a\n')
 js,h = get(page+'check.mjs')
 assert 'javascript' in h['Content-Type']
 name=re.search(rb'antt-[a-f0-9]{16}\.wasm',js)[0].decode()

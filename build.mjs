@@ -42,8 +42,20 @@ write(out+"/index.html",home.replace("</form>",'</form><p class="play-link"><a h
 write(out+"/assets/site.css",text(base+"/assets/site.css")+'\n.hero .play-link{margin:16px 0 0;font-size:16px}.play-link a{font-weight:650}.play-link small{margin-left:6px}\n')
 write(out+"/llms.txt",(existsSync(base+"/llms.txt")?text(base+"/llms.txt"):"")+
 '\n# Rattle Shed proof playground\n\n- [AnTT checker](/playground/api.json) ESM interface, examples and verdicts.\n- [Local agent kit](/playground/agents.zip) Node CLI and stdio MCP check_antt. Proofs stay local. No remote execution endpoint.\n')
+cp("highlight/playground-card.png",site+"/playground-card.png")
 write(site+"/index.html",`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proof playground | Rattle Shed</title><meta name="description" content="Learn AnTT by checking short proofs and solving puzzles in your browser.">
+<meta property="og:title" content="Proof playground | Rattle Shed">
+<meta property="og:description" content="Learn AnTT by checking short proofs and solving puzzles in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rattleshed.dev/playground/playground-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Rattle Shed’s green shed emblem">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://rattleshed.dev/playground/playground-card.png">
+<meta name="twitter:image:alt" content="Rattle Shed’s green shed emblem">
 <link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="./play.css"><link rel="stylesheet" href="./rattle-highlight.css"></head>
 <body>${header}${text("playground/body.html")}${footer}</body></html>`)
 for(const file of ["NOTICE","LICENSE"])cp(file,site+"/"+file)
